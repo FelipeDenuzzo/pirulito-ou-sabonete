@@ -1,0 +1,63 @@
+{
+  "_comentario": "EXEMPLO DE MANIFESTO: Este arquivo serve como referência de formato. O arquivo real lido pelo jogo é public/audio-manifest.json, gerado pelo script 'npm run generate-manifest'.",
+  "versao": 1,
+  "geradoEm": "2026-10-15T12:00:00.000Z",
+  "totalItens": 6,
+  "categorias": {
+    "inicio": 1,
+    "lamber": 2,
+    "cheirar": 2,
+    "curiosidades": 1,
+    "piadas": 0
+  },
+  "itens": [
+    {
+      "id": "inicio_boas_vindas_1",
+      "categoria": "inicio",
+      "caminho": "/audio/inicio/boas_vindas.mp3",
+      "nomeArquivo": "boas_vindas.mp3",
+      "tamanhoBytes": 45120,
+      "transcricao": "Atenção jogadores! Pirulito em uma mão, sabonete na outra! Valendo!"
+    },
+    {
+      "id": "lamber_lamber_1",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lamber_1.mp3",
+      "nomeArquivo": "lamber_1.mp3",
+      "tamanhoBytes": 32100,
+      "transcricao": "Lamber o pirulito!"
+    },
+    {
+      "id": "lamber_lamber_rapido",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lamber_rapido.mp3",
+      "nomeArquivo": "lamber_rapido.mp3",
+      "tamanhoBytes": 28400,
+      "transcricao": "Lambam o pirulito agora!"
+    },
+    {
+      "id": "cheirar_cheirar_1",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheirar_1.mp3",
+      "nomeArquivo": "cheirar_1.mp3",
+      "tamanhoBytes": 31500,
+      "transcricao": "Cheirar o sabonete!"
+    },
+    {
+      "id": "cheirar_cheirar_fundo",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheirar_fundo.mp3",
+      "nomeArquivo": "cheirar_fundo.mp3",
+      "tamanhoBytes": 29800,
+      "transcricao": "Cheirem o sabonete bem fundo!"
+    },
+    {
+      "id": "curiosidades_curiosidade_sabao",
+      "categoria": "curiosidades",
+      "caminho": "/audio/curiosidades/sabao_historia.mp3",
+      "nomeArquivo": "sabao_historia.mp3",
+      "tamanhoBytes": 85000,
+      "transcricao": "Sabiam que o primeiro sabonete registrado foi feito pelos babilônios há 4800 anos?"
+    }
+  ]
+}

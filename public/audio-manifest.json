@@ -1,0 +1,580 @@
+{
+  "versao": 2,
+  "geradoEm": "2026-10-15T23:25:52.333Z",
+  "totalItens": 80,
+  "categorias": {
+    "inicio": 2,
+    "lamber": 9,
+    "lamber_rapido": 13,
+    "cheirar": 11,
+    "cheirar_rapido": 8,
+    "frases": 30,
+    "intervalos": 6,
+    "troca_mao": 1,
+    "curiosidades": 0,
+    "piadas": 0
+  },
+  "itens": [
+    {
+      "id": "inicio_abertura_valendo",
+      "categoria": "inicio",
+      "caminho": "/audio/inicio/abertura_valendo.wav",
+      "nomeArquivo": "abertura_valendo.wav",
+      "tamanhoBytes": 242730,
+      "transcricao": "Atenção jogadores! Pirulito em uma mão, sabonete na outra! Valendo!"
+    },
+    {
+      "id": "inicio_explicar_a_brincadeira",
+      "categoria": "inicio",
+      "caminho": "/audio/inicio/explicar_a_brincadeira.mp3",
+      "nomeArquivo": "explicar_a_brincadeira.mp3",
+      "tamanhoBytes": 105793
+    },
+    {
+      "id": "lamber_lambe00001",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00001.mp3",
+      "nomeArquivo": "lambe00001.mp3",
+      "tamanhoBytes": 87403
+    },
+    {
+      "id": "lamber_lambe00002",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00002.mp3",
+      "nomeArquivo": "lambe00002.mp3",
+      "tamanhoBytes": 78626
+    },
+    {
+      "id": "lamber_lambe00003",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00003.mp3",
+      "nomeArquivo": "lambe00003.mp3",
+      "tamanhoBytes": 32232
+    },
+    {
+      "id": "lamber_lambe00004",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00004.mp3",
+      "nomeArquivo": "lambe00004.mp3",
+      "tamanhoBytes": 31814
+    },
+    {
+      "id": "lamber_lambe00005",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00005.mp3",
+      "nomeArquivo": "lambe00005.mp3",
+      "tamanhoBytes": 24709
+    },
+    {
+      "id": "lamber_lambe00006",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00006.mp3",
+      "nomeArquivo": "lambe00006.mp3",
+      "tamanhoBytes": 57728
+    },
+    {
+      "id": "lamber_lambe00007",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00007.mp3",
+      "nomeArquivo": "lambe00007.mp3",
+      "tamanhoBytes": 40592
+    },
+    {
+      "id": "lamber_lambe00008",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00008.mp3",
+      "nomeArquivo": "lambe00008.mp3",
+      "tamanhoBytes": 23873
+    },
+    {
+      "id": "lamber_lambe00009",
+      "categoria": "lamber",
+      "caminho": "/audio/comandos/lamber/lambe00009.mp3",
+      "nomeArquivo": "lambe00009.mp3",
+      "tamanhoBytes": 27217
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00001",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00001.mp3",
+      "nomeArquivo": "lambe_rapido00001.mp3",
+      "tamanhoBytes": 23455
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00002",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00002.mp3",
+      "nomeArquivo": "lambe_rapido00002.mp3",
+      "tamanhoBytes": 15096
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00003",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00003.mp3",
+      "nomeArquivo": "lambe_rapido00003.mp3",
+      "tamanhoBytes": 20947
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00004",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00004.mp3",
+      "nomeArquivo": "lambe_rapido00004.mp3",
+      "tamanhoBytes": 20947
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00005",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00005.mp3",
+      "nomeArquivo": "lambe_rapido00005.mp3",
+      "tamanhoBytes": 33486
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00006",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00006.mp3",
+      "nomeArquivo": "lambe_rapido00006.mp3",
+      "tamanhoBytes": 20947
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00007",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00007.mp3",
+      "nomeArquivo": "lambe_rapido00007.mp3",
+      "tamanhoBytes": 15096
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00008",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00008.mp3",
+      "nomeArquivo": "lambe_rapido00008.mp3",
+      "tamanhoBytes": 20947
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00009",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00009.mp3",
+      "nomeArquivo": "lambe_rapido00009.mp3",
+      "tamanhoBytes": 20947
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00010",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00010.mp3",
+      "nomeArquivo": "lambe_rapido00010.mp3",
+      "tamanhoBytes": 15096
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00011",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00011.mp3",
+      "nomeArquivo": "lambe_rapido00011.mp3",
+      "tamanhoBytes": 15096
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00012",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00012.mp3",
+      "nomeArquivo": "lambe_rapido00012.mp3",
+      "tamanhoBytes": 15096
+    },
+    {
+      "id": "lamber_rapido_lambe_rapido00013",
+      "categoria": "lamber_rapido",
+      "caminho": "/audio/comandos/lamber_rapido/lambe_rapido00013.mp3",
+      "nomeArquivo": "lambe_rapido00013.mp3",
+      "tamanhoBytes": 20947
+    },
+    {
+      "id": "cheirar_cheira00001",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00001.mp3",
+      "nomeArquivo": "cheira00001.mp3",
+      "tamanhoBytes": 48115
+    },
+    {
+      "id": "cheirar_cheira00002",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00002.mp3",
+      "nomeArquivo": "cheira00002.mp3",
+      "tamanhoBytes": 24709
+    },
+    {
+      "id": "cheirar_cheira00003",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00003.mp3",
+      "nomeArquivo": "cheira00003.mp3",
+      "tamanhoBytes": 29725
+    },
+    {
+      "id": "cheirar_cheira00004",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00004.mp3",
+      "nomeArquivo": "cheira00004.mp3",
+      "tamanhoBytes": 30561
+    },
+    {
+      "id": "cheirar_cheira00005",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00005.mp3",
+      "nomeArquivo": "cheira00005.mp3",
+      "tamanhoBytes": 37666
+    },
+    {
+      "id": "cheirar_cheira00006",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00006.mp3",
+      "nomeArquivo": "cheira00006.mp3",
+      "tamanhoBytes": 36830
+    },
+    {
+      "id": "cheirar_cheira00007",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00007.mp3",
+      "nomeArquivo": "cheira00007.mp3",
+      "tamanhoBytes": 41845
+    },
+    {
+      "id": "cheirar_cheira00008",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00008.mp3",
+      "nomeArquivo": "cheira00008.mp3",
+      "tamanhoBytes": 55638
+    },
+    {
+      "id": "cheirar_cheira00009",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00009.mp3",
+      "nomeArquivo": "cheira00009.mp3",
+      "tamanhoBytes": 33904
+    },
+    {
+      "id": "cheirar_cheira00010",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00010.mp3",
+      "nomeArquivo": "cheira00010.mp3",
+      "tamanhoBytes": 39338
+    },
+    {
+      "id": "cheirar_cheira00011",
+      "categoria": "cheirar",
+      "caminho": "/audio/comandos/cheirar/cheira00011.mp3",
+      "nomeArquivo": "cheira00011.mp3",
+      "tamanhoBytes": 24291
+    },
+    {
+      "id": "cheirar_rapido_creira_rapido00001",
+      "categoria": "cheirar_rapido",
+      "caminho": "/audio/comandos/cheirar_rapido/creira_rapido00001.mp3",
+      "nomeArquivo": "creira_rapido00001.mp3",
+      "tamanhoBytes": 25963
+    },
+    {
+      "id": "cheirar_rapido_creira_rapido00002",
+      "categoria": "cheirar_rapido",
+      "caminho": "/audio/comandos/cheirar_rapido/creira_rapido00002.mp3",
+      "nomeArquivo": "creira_rapido00002.mp3",
+      "tamanhoBytes": 17604
+    },
+    {
+      "id": "cheirar_rapido_creira_rapido00003",
+      "categoria": "cheirar_rapido",
+      "caminho": "/audio/comandos/cheirar_rapido/creira_rapido00003.mp3",
+      "nomeArquivo": "creira_rapido00003.mp3",
+      "tamanhoBytes": 27217
+    },
+    {
+      "id": "cheirar_rapido_creira_rapido00004",
+      "categoria": "cheirar_rapido",
+      "caminho": "/audio/comandos/cheirar_rapido/creira_rapido00004.mp3",
+      "nomeArquivo": "creira_rapido00004.mp3",
+      "tamanhoBytes": 25963
+    },
+    {
+      "id": "cheirar_rapido_creira_rapido00005",
+      "categoria": "cheirar_rapido",
+      "caminho": "/audio/comandos/cheirar_rapido/creira_rapido00005.mp3",
+      "nomeArquivo": "creira_rapido00005.mp3",
+      "tamanhoBytes": 25963
+    },
+    {
+      "id": "cheirar_rapido_creira_rapido00006",
+      "categoria": "cheirar_rapido",
+      "caminho": "/audio/comandos/cheirar_rapido/creira_rapido00006.mp3",
+      "nomeArquivo": "creira_rapido00006.mp3",
+      "tamanhoBytes": 25963
+    },
+    {
+      "id": "cheirar_rapido_creira_rapido00007",
+      "categoria": "cheirar_rapido",
+      "caminho": "/audio/comandos/cheirar_rapido/creira_rapido00007.mp3",
+      "nomeArquivo": "creira_rapido00007.mp3",
+      "tamanhoBytes": 17604
+    },
+    {
+      "id": "cheirar_rapido_creira_rapido00008",
+      "categoria": "cheirar_rapido",
+      "caminho": "/audio/comandos/cheirar_rapido/creira_rapido00008.mp3",
+      "nomeArquivo": "creira_rapido00008.mp3",
+      "tamanhoBytes": 25963
+    },
+    {
+      "id": "frases_frase00001",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00001.mp3",
+      "nomeArquivo": "frase00001.mp3",
+      "tamanhoBytes": 78626
+    },
+    {
+      "id": "frases_frase00002",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00002.mp3",
+      "nomeArquivo": "frase00002.mp3",
+      "tamanhoBytes": 137558
+    },
+    {
+      "id": "frases_frase00003",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00003.mp3",
+      "nomeArquivo": "frase00003.mp3",
+      "tamanhoBytes": 67341
+    },
+    {
+      "id": "frases_frase00004",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00004.mp3",
+      "nomeArquivo": "frase00004.mp3",
+      "tamanhoBytes": 78626
+    },
+    {
+      "id": "frases_frase00005",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00005.mp3",
+      "nomeArquivo": "frase00005.mp3",
+      "tamanhoBytes": 55220
+    },
+    {
+      "id": "frases_frase00006",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00006.mp3",
+      "nomeArquivo": "frase00006.mp3",
+      "tamanhoBytes": 107047
+    },
+    {
+      "id": "frases_frase00007",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00007.mp3",
+      "nomeArquivo": "frase00007.mp3",
+      "tamanhoBytes": 143827
+    },
+    {
+      "id": "frases_frase00008",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00008.mp3",
+      "nomeArquivo": "frase00008.mp3",
+      "tamanhoBytes": 63161
+    },
+    {
+      "id": "frases_frase00009",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00009.mp3",
+      "nomeArquivo": "frase00009.mp3",
+      "tamanhoBytes": 17186
+    },
+    {
+      "id": "frases_frase00010",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00010.mp3",
+      "nomeArquivo": "frase00010.mp3",
+      "tamanhoBytes": 48115
+    },
+    {
+      "id": "frases_frase00011",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00011.mp3",
+      "nomeArquivo": "frase00011.mp3",
+      "tamanhoBytes": 61490
+    },
+    {
+      "id": "frases_frase00012",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00012.mp3",
+      "nomeArquivo": "frase00012.mp3",
+      "tamanhoBytes": 46861
+    },
+    {
+      "id": "frases_frase00013",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00013.mp3",
+      "nomeArquivo": "frase00013.mp3",
+      "tamanhoBytes": 103703
+    },
+    {
+      "id": "frases_frase00014",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00014.mp3",
+      "nomeArquivo": "frase00014.mp3",
+      "tamanhoBytes": 73610
+    },
+    {
+      "id": "frases_frase00015",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00015.mp3",
+      "nomeArquivo": "frase00015.mp3",
+      "tamanhoBytes": 135050
+    },
+    {
+      "id": "frases_frase00016",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00016.mp3",
+      "nomeArquivo": "frase00016.mp3",
+      "tamanhoBytes": 38084
+    },
+    {
+      "id": "frases_frase00017",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00017.mp3",
+      "nomeArquivo": "frase00017.mp3",
+      "tamanhoBytes": 73610
+    },
+    {
+      "id": "frases_frase00018",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00018.mp3",
+      "nomeArquivo": "frase00018.mp3",
+      "tamanhoBytes": 74864
+    },
+    {
+      "id": "frases_frase00019",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00019.mp3",
+      "nomeArquivo": "frase00019.mp3",
+      "tamanhoBytes": 91583
+    },
+    {
+      "id": "frases_frase00020",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00020.mp3",
+      "nomeArquivo": "frase00020.mp3",
+      "tamanhoBytes": 66087
+    },
+    {
+      "id": "frases_frase00021",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00021.mp3",
+      "nomeArquivo": "frase00021.mp3",
+      "tamanhoBytes": 80298
+    },
+    {
+      "id": "frases_frase00022",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00022.mp3",
+      "nomeArquivo": "frase00022.mp3",
+      "tamanhoBytes": 109137
+    },
+    {
+      "id": "frases_frase00023",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00023.mp3",
+      "nomeArquivo": "frase00023.mp3",
+      "tamanhoBytes": 80298
+    },
+    {
+      "id": "frases_frase00024",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00024.mp3",
+      "nomeArquivo": "frase00024.mp3",
+      "tamanhoBytes": 100360
+    },
+    {
+      "id": "frases_frase00025",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00025.mp3",
+      "nomeArquivo": "frase00025.mp3",
+      "tamanhoBytes": 74028
+    },
+    {
+      "id": "frases_frase00026",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00026.mp3",
+      "nomeArquivo": "frase00026.mp3",
+      "tamanhoBytes": 133379
+    },
+    {
+      "id": "frases_frase00027",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00027.mp3",
+      "nomeArquivo": "frase00027.mp3",
+      "tamanhoBytes": 92001
+    },
+    {
+      "id": "frases_frase00028",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00028.mp3",
+      "nomeArquivo": "frase00028.mp3",
+      "tamanhoBytes": 198580
+    },
+    {
+      "id": "frases_frase00029",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00029.mp3",
+      "nomeArquivo": "frase00029.mp3",
+      "tamanhoBytes": 100778
+    },
+    {
+      "id": "frases_frase00030",
+      "categoria": "frases",
+      "caminho": "/audio/frases/frase00030.mp3",
+      "nomeArquivo": "frase00030.mp3",
+      "tamanhoBytes": 127527
+    },
+    {
+      "id": "intervalos_atencao",
+      "categoria": "intervalos",
+      "caminho": "/audio/intervalos/atencao.mp3",
+      "nomeArquivo": "atencao.mp3",
+      "tamanhoBytes": 16350
+    },
+    {
+      "id": "intervalos_explicar_a_brincadeira",
+      "categoria": "intervalos",
+      "caminho": "/audio/intervalos/explicar_a_brincadeira.mp3",
+      "nomeArquivo": "explicar_a_brincadeira.mp3",
+      "tamanhoBytes": 105793
+    },
+    {
+      "id": "intervalos_mais_uma",
+      "categoria": "intervalos",
+      "caminho": "/audio/intervalos/mais_uma.mp3",
+      "nomeArquivo": "mais_uma.mp3",
+      "tamanhoBytes": 23873
+    },
+    {
+      "id": "intervalos_preparados",
+      "categoria": "intervalos",
+      "caminho": "/audio/intervalos/preparados.mp3",
+      "nomeArquivo": "preparados.mp3",
+      "tamanhoBytes": 82387
+    },
+    {
+      "id": "intervalos_querem_uma_pausa",
+      "categoria": "intervalos",
+      "caminho": "/audio/intervalos/querem_uma_pausa.mp3",
+      "nomeArquivo": "querem_uma_pausa.mp3",
+      "tamanhoBytes": 125437
+    },
+    {
+      "id": "intervalos_risada",
+      "categoria": "intervalos",
+      "caminho": "/audio/intervalos/risada.mp3",
+      "nomeArquivo": "risada.mp3",
+      "tamanhoBytes": 31814
+    },
+    {
+      "id": "troca_mao_troca_de_mao",
+      "categoria": "troca_mao",
+      "caminho": "/audio/troca_mao/troca_de_mao.mp3",
+      "nomeArquivo": "troca_de_mao.mp3",
+      "tamanhoBytes": 120004
+    }
+  ]
+}
