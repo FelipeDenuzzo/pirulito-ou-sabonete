@@ -94,6 +94,10 @@ export class RecordingService {
     this.setStatus('requesting_permission');
     this.recordedChunks = [];
 
+    // Libera a sessão de áudio do iOS WebKit (sai de 'playback' exclusivo de saída)
+    // ANTES de chamar getUserMedia({ audio: true })
+    globalAudioService.prepareForMicrophoneCapture();
+
     // Limpa eventual stream anterior antes de pedir novamente
     if (this.mediaStream) {
       this.mediaStream.getTracks().forEach((t) => {
@@ -165,7 +169,7 @@ export class RecordingService {
           ? 'Permissão de microfone bloqueada no Chrome. Toque no cadeado/ícone ao lado do endereço do site e libere o Microfone.'
           : errName === 'NotReadableError'
             ? 'O microfone está em uso por outro aplicativo.'
-            : 'O navegador não liberou o microfone. Verifique as permissões do Chrome para este site.';
+            : `O navegador não liberou o microfone${errName ? ` (${errName})` : ''}. Verifique as permissões do navegador para este site.`;
 
       return { hasVideo: true, hasAudio: false, micErrorReason };
     } catch (videoErr: unknown) {

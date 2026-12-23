@@ -35,6 +35,7 @@ export class AudioService {
   private gameRecordingGain: GainNode | null = null;
   private micSourceNode: MediaStreamAudioSourceNode | null = null;
   private micGainNode: GainNode | null = null;
+  private isMicrophoneMode: boolean = false;
 
   constructor() {
     // Auto-desbloqueio e configuração de sessão de áudio no primeiro toque
@@ -59,19 +60,29 @@ export class AudioService {
   }
 
   /**
-   * Garante que no iOS Safari a sessão de áudio use 'playback' (ou 'play-and-record'
-   * durante gravação de vídeo), permitindo saída pelo alto-falante principal e
-   * captura simultânea do microfone.
+   * Garante que no iOS Safari/Chrome/Comet (WebKit):
+   * - Em modo normal (sem gravação): usa 'playback' para alto-falante máximo mesmo com chave no silencioso.
+   * - Em modo gravação (com microfone): usa 'auto' para NÃO bloquear getUserMedia({ audio: true })
+   *   e evitar que o iOS redirecione o som para o fone auricular de ligação (que deixa o áudio baixíssimo).
    */
   private ensureAudioSessionPlayback(): void {
     if (typeof navigator !== 'undefined' && 'audioSession' in navigator) {
       try {
-        const targetType = this.recordingDest ? 'play-and-record' : 'playback';
+        const targetType = this.isMicrophoneMode || this.recordingDest ? 'auto' : 'playback';
         (navigator as unknown as { audioSession: { type: string } }).audioSession.type = targetType;
       } catch {
         // Ignora caso a versão do navegador não permita escrita direta
       }
     }
+  }
+
+  /**
+   * Deve ser chamado ANTES de navigator.mediaDevices.getUserMedia({ audio: true })
+   * para liberar a sessão de áudio do iOS WebKit (sair de 'playback' exclusivo de saída).
+   */
+  public prepareForMicrophoneCapture(): void {
+    this.isMicrophoneMode = true;
+    this.ensureAudioSessionPlayback();
   }
 
   /**
@@ -343,6 +354,9 @@ export class AudioService {
         // Ignora
       }
       this.recordingDest = null;
+    }
+    if (this.isMicrophoneMode) {
+      this.isMicrophoneMode = false;
       this.ensureAudioSessionPlayback();
     }
   }
