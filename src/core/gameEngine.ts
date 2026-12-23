@@ -1,6 +1,6 @@
 import type { AudioCategory, AudioItem } from '../types/audio';
 import type { CommandAction, GameSpeed } from '../types/game';
-import { ENTERTAINMENT_CONFIG, SPEED_CONFIG } from '../config/gameConfig';
+import { ENTERTAINMENT_CONFIG, PRE_COMMAND_CONFIG, SPEED_CONFIG } from '../config/gameConfig';
 
 /**
  * Sorteia "lamber" ou "cheirar" com 50% de probabilidade.
@@ -129,12 +129,12 @@ export class ShuffledCategoryQueue {
 
 /**
  * Gerenciador de cadência para falas pré-comando (Frases e Intervalos).
- * Regra do usuário:
- * - 1 frase por partida de 1 minuto
- * - 2 frases para partida de 2 minutos
- * - (N frases para partida de N minutos)
+ * Regras:
+ * - Intervenções reduzidas para manter o foco em "lambe pirulito" e "cheira sabonete",
+ *   preservando momentos espaçados de distração.
+ * - Cota de frases: ~1 a cada 2 minutos (1 min -> 1, 2 min -> 1, 3 min -> 2, 5 min -> 3).
  * - As frases não se repetem na mesma partida.
- * - Nos demais momentos pré-comando, são tocados os áudios curtos de intervalos.
+ * - Intervalos curtos ocasionais (~8%) com cooldown mínimo de comandos entre qualquer intervenção.
  */
 export class PreCommandSpeechScheduler {
   private frasesQueue: ShuffledCategoryQueue;
@@ -143,34 +143,40 @@ export class PreCommandSpeechScheduler {
   private phrasesPlayed: number = 0;
   private phraseTargetIndices: Set<number> = new Set();
   private pendingPhraseTrigger: boolean = false;
+  private lastInterventionCommandIndex: number = -Infinity;
 
   constructor(allAudios: AudioItem[], durationMinutes: number = 3) {
     this.frasesQueue = new ShuffledCategoryQueue('frases', allAudios);
-    this.intervalosQueue = new ShuffledCategoryQueue('intervalos', allAudios);
-    this.maxPhrases = Math.max(1, durationMinutes);
+    this.intervalosQueue = new ShuffledCategoryQueue('intervalos', this.filterIntervalAudios(allAudios));
+    this.maxPhrases = Math.max(1, Math.ceil(durationMinutes / 2));
     this.schedulePhrasePoints(durationMinutes);
   }
 
+  private filterIntervalAudios(allAudios: AudioItem[]): AudioItem[] {
+    return allAudios.filter(
+      (a) => a.categoria === 'intervalos' && !a.nomeArquivo.toLowerCase().includes('explicar_a_brincadeira')
+    );
+  }
+
   public schedulePhrasePoints(durationMinutes: number): void {
-    this.maxPhrases = Math.max(1, durationMinutes);
+    this.maxPhrases = Math.max(1, Math.ceil(durationMinutes / 2));
     this.phrasesPlayed = 0;
     this.pendingPhraseTrigger = false;
+    this.lastInterventionCommandIndex = -Infinity;
     this.phraseTargetIndices = new Set();
 
-    // Em média ~18 comandos por minuto com os novos tempos rápidos
-    const estimatedCommandsPerMinute = 18;
-    const totalCommands = durationMinutes * estimatedCommandsPerMinute;
+    const totalCommands = durationMinutes * PRE_COMMAND_CONFIG.estimatedCommandsPerMinute;
     const step = Math.floor(totalCommands / (this.maxPhrases + 1));
 
     for (let i = 1; i <= this.maxPhrases; i++) {
-      const target = Math.max(4, i * step);
+      const target = Math.max(5, i * step);
       this.phraseTargetIndices.add(target);
     }
   }
 
   public updateAudios(allAudios: AudioItem[]): void {
     this.frasesQueue.updateItems(allAudios);
-    this.intervalosQueue.updateItems(allAudios);
+    this.intervalosQueue.updateItems(this.filterIntervalAudios(allAudios));
   }
 
   public reset(durationMinutes: number): void {
@@ -179,19 +185,38 @@ export class PreCommandSpeechScheduler {
 
   /**
    * Decide se o próximo comando terá fala pré-comando.
-   * Se for momento de uma frase agendada, sempre ativa para garantir a cota da partida.
+   * Garante a cota espaçada de frases e limita intervalos aleatórios com cooldown.
    */
   public shouldPlayPreSpeech(commandIndex: number, rng: () => number = Math.random): boolean {
-    if (commandIndex <= 1) return false;
+    if (commandIndex <= 2) return false;
 
     // Se é o momento de disparar uma frase da cota agendada
     if (this.phrasesPlayed < this.maxPhrases && this.phraseTargetIndices.has(commandIndex)) {
       this.pendingPhraseTrigger = true;
+      this.lastInterventionCommandIndex = commandIndex;
       return true;
     }
 
-    // Intervalos curtos ocasionais para dar dinamismo (~25% dos comandos)
-    return rng() < 0.28;
+    // Respeita cooldown mínimo entre intervenções para não quebrar o ritmo dos comandos
+    const commandsSinceLast = commandIndex - this.lastInterventionCommandIndex;
+    if (commandsSinceLast < PRE_COMMAND_CONFIG.minCommandsBetweenInterventions) {
+      return false;
+    }
+
+    // Evita disparar um intervalo aleatório logo antes de uma frase já agendada
+    for (const target of this.phraseTargetIndices) {
+      if (target > commandIndex && target - commandIndex <= 3) {
+        return false;
+      }
+    }
+
+    // Intervalos curtos ocasionais para distrair sem exagerar (~8%)
+    if (rng() < PRE_COMMAND_CONFIG.intervalChance) {
+      this.lastInterventionCommandIndex = commandIndex;
+      return true;
+    }
+
+    return false;
   }
 
   /**
@@ -261,7 +286,7 @@ export function decideHandSwapSchedule(
     return { willSwap: false, triggerAtCommandIndex: -1 };
   }
 
-  const estimatedCommands = durationMinutes * 18;
+  const estimatedCommands = durationMinutes * PRE_COMMAND_CONFIG.estimatedCommandsPerMinute;
   const minIndex = Math.max(4, Math.floor(estimatedCommands * 0.35));
   const maxIndex = Math.max(minIndex + 1, Math.floor(estimatedCommands * 0.7));
   const triggerAtCommandIndex = minIndex + Math.floor(rng() * (maxIndex - minIndex + 1));

@@ -216,7 +216,7 @@ export function useGameLoop({
         if (remainingSecondsRef.current <= 0) {
           finishGame();
         } else {
-          startWaitingPeriodRef.current?.(900);
+          startWaitingPeriodRef.current?.(500);
         }
       },
       onError: (err) => {
@@ -495,13 +495,13 @@ export function useGameLoop({
       onEnded: () => {
         if (!isGameActiveRef.current) return;
         setIsAudioActuallyPlaying(false);
-        startWaitingPeriodRef.current?.(500);
+        startWaitingPeriodRef.current?.(300);
       },
       onError: (err) => {
         if (!isGameActiveRef.current) return;
         console.warn('Erro ao reproduzir fala inicial:', err);
         setIsAudioActuallyPlaying(false);
-        startWaitingPeriodRef.current?.(500);
+        startWaitingPeriodRef.current?.(300);
       },
     });
   }, [audios]);
@@ -602,7 +602,7 @@ export function useGameLoop({
 
     if (prevState === 'espera') {
       const remainingMs = Math.max(
-        500,
+        150,
         waitDurationMsRef.current - waitElapsedBeforePauseRef.current
       );
       startWaitingPeriod(remainingMs);

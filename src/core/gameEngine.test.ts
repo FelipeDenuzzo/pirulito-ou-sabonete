@@ -93,7 +93,7 @@ describe('gameEngine - Troca de Mão (0 ou 1 vez)', () => {
   });
 });
 
-describe('gameEngine - Falas Pré-Comando (1 frase/minuto e intervalos)', () => {
+describe('gameEngine - Falas Pré-Comando (intervenções reduzidas e espaçadas)', () => {
   const mockAudios: AudioItem[] = [
     { id: 'int1', categoria: 'intervalos', caminho: '/i1.mp3', nomeArquivo: 'i1.mp3' },
     { id: 'int2', categoria: 'intervalos', caminho: '/i2.mp3', nomeArquivo: 'i2.mp3' },
@@ -108,31 +108,33 @@ describe('gameEngine - Falas Pré-Comando (1 frase/minuto e intervalos)', () => 
     expect(scheduler.getMaxPhrases()).toBe(1);
 
     let phraseCount = 0;
-    let intervalCount = 0;
 
     // Simula 30 comandos em 1 minuto
     for (let cmd = 1; cmd <= 30; cmd++) {
       if (scheduler.shouldPlayPreSpeech(cmd)) {
         const speech = scheduler.getNextPreCommandSpeech();
         if (speech?.category === 'frases') phraseCount++;
-        if (speech?.category === 'intervalos') intervalCount++;
       }
     }
 
     expect(phraseCount).toBe(1);
-    expect(intervalCount).toBeGreaterThan(0);
   });
 
-  it('em partida de 2 minutos toca exatamente 2 frases no jogo inteiro', () => {
-    const scheduler = new PreCommandSpeechScheduler(mockAudios, 2);
+  it('em partida de 3 minutos toca exatamente 2 frases e mantém cooldown entre intervenções', () => {
+    const scheduler = new PreCommandSpeechScheduler(mockAudios, 3);
     expect(scheduler.getMaxPhrases()).toBe(2);
 
     let phraseCount = 0;
     let intervalCount = 0;
+    let lastInterventionCmd = -Infinity;
 
-    // Simula 50 comandos em 2 minutos
-    for (let cmd = 1; cmd <= 50; cmd++) {
-      if (scheduler.shouldPlayPreSpeech(cmd)) {
+    // Simula 80 comandos em 3 minutos com rng fixo baixo para testar o cooldown
+    for (let cmd = 1; cmd <= 80; cmd++) {
+      if (scheduler.shouldPlayPreSpeech(cmd, () => 0.01)) {
+        if (lastInterventionCmd !== -Infinity) {
+          expect(cmd - lastInterventionCmd).toBeGreaterThanOrEqual(4);
+        }
+        lastInterventionCmd = cmd;
         const speech = scheduler.getNextPreCommandSpeech();
         if (speech?.category === 'frases') phraseCount++;
         if (speech?.category === 'intervalos') intervalCount++;
@@ -141,6 +143,19 @@ describe('gameEngine - Falas Pré-Comando (1 frase/minuto e intervalos)', () => 
 
     expect(phraseCount).toBe(2);
     expect(intervalCount).toBeGreaterThan(0);
+    expect(intervalCount).toBeLessThanOrEqual(15);
+  });
+
+  it('ignora explicar_a_brincadeira.mp3 na fila de intervalos durante a partida', () => {
+    const audiosWithExplicar: AudioItem[] = [
+      { id: 'int_exp', categoria: 'intervalos', caminho: '/explicar_a_brincadeira.mp3', nomeArquivo: 'explicar_a_brincadeira.mp3' },
+      { id: 'int_ok', categoria: 'intervalos', caminho: '/mais_uma.mp3', nomeArquivo: 'mais_uma.mp3' },
+    ];
+    const scheduler = new PreCommandSpeechScheduler(audiosWithExplicar, 3);
+    for (let i = 0; i < 10; i++) {
+      const speech = scheduler.getNextPreCommandSpeech();
+      expect(speech?.item.nomeArquivo).toBe('mais_uma.mp3');
+    }
   });
 
   it('não repete frases até esgotar todas disponíveis', () => {
@@ -157,27 +172,27 @@ describe('gameEngine - Falas Pré-Comando (1 frase/minuto e intervalos)', () => 
 });
 
 describe('gameEngine - Tempos de Espera', () => {
-  it('calcula tempos corretos para tranquilo (1.2s a 2s)', () => {
+  it('calcula tempos corretos para tranquilo (0.7s a 1.2s)', () => {
     for (let i = 0; i < 50; i++) {
       const wait = calculateWaitTimeMs('tranquilo');
-      expect(wait).toBeGreaterThanOrEqual(1200);
-      expect(wait).toBeLessThanOrEqual(2000);
+      expect(wait).toBeGreaterThanOrEqual(700);
+      expect(wait).toBeLessThanOrEqual(1200);
     }
   });
 
-  it('calcula tempos corretos para normal (0.6s a 1.3s)', () => {
+  it('calcula tempos corretos para normal (0.3s a 0.7s)', () => {
     for (let i = 0; i < 50; i++) {
       const wait = calculateWaitTimeMs('normal');
-      expect(wait).toBeGreaterThanOrEqual(600);
-      expect(wait).toBeLessThanOrEqual(1300);
+      expect(wait).toBeGreaterThanOrEqual(300);
+      expect(wait).toBeLessThanOrEqual(700);
     }
   });
 
-  it('calcula tempos corretos para rápido (0.3s a 0.7s)', () => {
+  it('calcula tempos corretos para rápido (0.15s a 0.35s)', () => {
     for (let i = 0; i < 50; i++) {
       const wait = calculateWaitTimeMs('rapido');
-      expect(wait).toBeGreaterThanOrEqual(300);
-      expect(wait).toBeLessThanOrEqual(700);
+      expect(wait).toBeGreaterThanOrEqual(150);
+      expect(wait).toBeLessThanOrEqual(350);
     }
   });
 });

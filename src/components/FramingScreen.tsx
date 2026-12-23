@@ -17,6 +17,7 @@ export const FramingScreen: React.FC<FramingScreenProps> = ({
   onBack,
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [previewStream, setPreviewStream] = useState<MediaStream | null>(null);
   const [isRequesting, setIsRequesting] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [hasAudioTrack, setHasAudioTrack] = useState<boolean>(true);
@@ -33,9 +34,7 @@ export const FramingScreen: React.FC<FramingScreenProps> = ({
       setHasAudioTrack(hasAudio);
 
       const stream = recordingService.getStream();
-      if (videoRef.current && stream) {
-        videoRef.current.srcObject = stream;
-      }
+      setPreviewStream(stream);
     } catch (err: unknown) {
       console.warn('Erro ao solicitar câmera:', err);
       if (
@@ -65,6 +64,17 @@ export const FramingScreen: React.FC<FramingScreenProps> = ({
       }
     };
   }, [recordingService]);
+
+  // Conecta o stream ao elemento <video> assim que ele estiver montado na tela
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl || !previewStream || isRequesting) return;
+
+    videoEl.srcObject = previewStream;
+    videoEl.play().catch((err) => {
+      console.warn('Não foi possível iniciar reprodução automática da prévia:', err);
+    });
+  }, [previewStream, isRequesting]);
 
   const handleBack = () => {
     recordingService.cleanupStream();
@@ -163,7 +173,7 @@ export const FramingScreen: React.FC<FramingScreenProps> = ({
           <div className="advisory-item">
             <span className="advisory-icon">🎙️</span>
             <p>
-              <strong>Áudio do ambiente:</strong> O microfone capta a risada do grupo. A nitidez dos comandos falados pelo alto-falante pode variar conforme o aparelho.
+              <strong>Áudio completo no vídeo:</strong> A gravação salva tanto a voz dos comandos do jogo quanto o áudio do ambiente e as risadas do grupo.
             </p>
           </div>
         </div>

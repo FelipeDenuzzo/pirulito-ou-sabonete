@@ -31,6 +31,10 @@ export class AudioService {
   private isUnlocked: boolean = false;
   private keepAliveOscillator: OscillatorNode | null = null;
   private keepAliveGain: GainNode | null = null;
+  private recordingDest: MediaStreamAudioDestinationNode | null = null;
+  private gameRecordingGain: GainNode | null = null;
+  private micSourceNode: MediaStreamAudioSourceNode | null = null;
+  private micGainNode: GainNode | null = null;
 
   constructor() {
     // Auto-desbloqueio e configuração de sessão de áudio no primeiro toque
@@ -55,13 +59,15 @@ export class AudioService {
   }
 
   /**
-   * Garante que no iOS Safari a sessão de áudio use 'playback',
-   * permitindo saída pelo alto-falante principal mesmo com a chavinha de silenciar ativada.
+   * Garante que no iOS Safari a sessão de áudio use 'playback' (ou 'play-and-record'
+   * durante gravação de vídeo), permitindo saída pelo alto-falante principal e
+   * captura simultânea do microfone.
    */
   private ensureAudioSessionPlayback(): void {
     if (typeof navigator !== 'undefined' && 'audioSession' in navigator) {
       try {
-        (navigator as unknown as { audioSession: { type: string } }).audioSession.type = 'playback';
+        const targetType = this.recordingDest ? 'play-and-record' : 'playback';
+        (navigator as unknown as { audioSession: { type: string } }).audioSession.type = targetType;
       } catch {
         // Ignora caso a versão do navegador não permita escrita direta
       }
@@ -234,16 +240,111 @@ export class AudioService {
   }
 
   /**
-   * Método defensivo mantido para retrocompatibilidade sem causar conflito de rotas.
-   * Não conecta microfone à saída do AudioContext para evitar que o iOS redirecione
-   * o áudio para o fone auricular de ligação ou ative abafamento por cancelamento de eco.
+   * Mistura o áudio do jogo (Web Audio API) + o microfone ambiente em uma única faixa
+   * MediaStreamTrack destinada ao MediaRecorder.
+   * O microfone vai APENAS para o destino de gravação (nunca para os alto-falantes),
+   * evitando microfonia/eco e preservando o áudio do jogo nos alto-falantes.
    */
-  public attachMicrophoneForRecording(_micStream: MediaStream): MediaStreamTrack | null {
-    return null;
+  public attachMicrophoneForRecording(micStream: MediaStream): MediaStreamTrack | null {
+    this.detachMicrophoneForRecording();
+
+    try {
+      const AudioContextClass =
+        typeof window !== 'undefined'
+          ? window.AudioContext ||
+            (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+          : undefined;
+
+      if (!this.audioCtx && AudioContextClass) {
+        this.audioCtx = new AudioContextClass();
+      }
+      if (!this.audioCtx || typeof this.audioCtx.createMediaStreamDestination !== 'function') {
+        return null;
+      }
+
+      if (this.audioCtx.state === 'suspended') {
+        this.audioCtx.resume().catch(() => {});
+      }
+
+      if (!this.gainNode) {
+        this.gainNode = this.audioCtx.createGain();
+        this.gainNode.gain.setValueAtTime(this.isMuted ? 0 : this.volume, this.audioCtx.currentTime);
+        this.gainNode.connect(this.audioCtx.destination);
+      }
+
+      const dest = this.audioCtx.createMediaStreamDestination();
+      this.recordingDest = dest;
+      this.ensureAudioSessionPlayback();
+
+      // 1. Conecta o áudio do jogo ao gravador (sem interromper a saída nos alto-falantes)
+      const gameRecGain = this.audioCtx.createGain();
+      gameRecGain.gain.setValueAtTime(1.0, this.audioCtx.currentTime);
+      this.gainNode.connect(gameRecGain);
+      gameRecGain.connect(dest);
+      this.gameRecordingGain = gameRecGain;
+
+      // 2. Conecta o microfone ambiente APENAS ao gravador
+      if (micStream.getAudioTracks().length > 0) {
+        const micSource = this.audioCtx.createMediaStreamSource(micStream);
+        const micGain = this.audioCtx.createGain();
+        micGain.gain.setValueAtTime(1.2, this.audioCtx.currentTime);
+        micSource.connect(micGain);
+        micGain.connect(dest);
+        this.micSourceNode = micSource;
+        this.micGainNode = micGain;
+      }
+
+      return dest.stream.getAudioTracks()[0] ?? null;
+    } catch (err) {
+      console.warn('Falha ao mixar áudio do jogo e microfone para gravação:', err);
+      this.detachMicrophoneForRecording();
+      return null;
+    }
   }
 
   public detachMicrophoneForRecording(): void {
-    // No-op defensivo
+    if (this.micSourceNode) {
+      try {
+        this.micSourceNode.disconnect();
+      } catch {
+        // Ignora
+      }
+      this.micSourceNode = null;
+    }
+    if (this.micGainNode) {
+      try {
+        this.micGainNode.disconnect();
+      } catch {
+        // Ignora
+      }
+      this.micGainNode = null;
+    }
+    if (this.gameRecordingGain) {
+      try {
+        if (this.gainNode) {
+          this.gainNode.disconnect(this.gameRecordingGain);
+        }
+        this.gameRecordingGain.disconnect();
+      } catch {
+        // Ignora
+      }
+      this.gameRecordingGain = null;
+    }
+    if (this.recordingDest) {
+      try {
+        this.recordingDest.stream.getTracks().forEach((t) => {
+          try {
+            t.stop();
+          } catch {
+            // Ignora
+          }
+        });
+      } catch {
+        // Ignora
+      }
+      this.recordingDest = null;
+      this.ensureAudioSessionPlayback();
+    }
   }
 
   public setVolume(vol: number): void {

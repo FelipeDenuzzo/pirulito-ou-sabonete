@@ -71,7 +71,6 @@ export class RecordingService {
 
     const candidateTypes = [
       { mime: 'video/mp4;codecs=avc1,mp4a.40.2', ext: 'mp4' },
-      { mime: 'video/mp4;codecs=avc1', ext: 'mp4' },
       { mime: 'video/mp4', ext: 'mp4' },
       { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
       { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
@@ -102,6 +101,7 @@ export class RecordingService {
         audio: {
           echoCancellation: true,
           noiseSuppression: true,
+          autoGainControl: true,
         },
       });
 
@@ -159,12 +159,20 @@ export class RecordingService {
 
       const options: MediaRecorderOptions = {
         videoBitsPerSecond: RECORDING_CONFIG.videoBitsPerSecond,
+        audioBitsPerSecond: RECORDING_CONFIG.audioBitsPerSecond,
       };
       if (mimeType) {
         options.mimeType = mimeType;
       }
 
-      const streamToRecord: MediaStream = this.mediaStream;
+      // Mixa áudio do jogo (Web Audio) + microfone ambiente em uma única faixa de áudio
+      const mixedAudioTrack = globalAudioService.attachMicrophoneForRecording(this.mediaStream);
+      const videoTracks = this.mediaStream.getVideoTracks();
+      const audioTracks = mixedAudioTrack
+        ? [mixedAudioTrack]
+        : this.mediaStream.getAudioTracks();
+
+      const streamToRecord = new MediaStream([...videoTracks, ...audioTracks]);
       this.streamToRecord = streamToRecord;
       this.mediaRecorder = new MediaRecorder(streamToRecord, options);
       this.recordedChunks = [];

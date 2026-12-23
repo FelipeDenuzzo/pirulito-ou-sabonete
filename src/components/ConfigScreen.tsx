@@ -106,9 +106,9 @@ export const ConfigScreen: React.FC<ConfigScreenProps> = ({
           <div className="segmented-control" role="group" aria-label="Ritmo dos comandos">
             {(
               [
-                { id: 'tranquilo', label: 'Tranquilo', desc: '1,2 a 2 seg' },
-                { id: 'normal', label: 'Normal', desc: '0,6 a 1,3 seg' },
-                { id: 'rapido', label: 'Rápido', desc: '0,3 a 0,7 seg' },
+                { id: 'tranquilo', label: 'Tranquilo', desc: '0,7 a 1,2 seg' },
+                { id: 'normal', label: 'Normal', desc: '0,3 a 0,7 seg' },
+                { id: 'rapido', label: 'Rápido', desc: '0,15 a 0,35 seg' },
               ] as const
             ).map((item) => (
               <button

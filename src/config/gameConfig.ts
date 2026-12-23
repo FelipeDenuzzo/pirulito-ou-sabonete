@@ -7,22 +7,31 @@ export interface SpeedRange {
 
 export const SPEED_CONFIG: Record<GameSpeed, SpeedRange> = {
   tranquilo: {
-    minSeconds: 1.2,
-    maxSeconds: 2.0,
+    minSeconds: 0.7,
+    maxSeconds: 1.2,
   },
   normal: {
-    minSeconds: 0.6,
-    maxSeconds: 1.3,
-  },
-  rapido: {
     minSeconds: 0.3,
     maxSeconds: 0.7,
   },
+  rapido: {
+    minSeconds: 0.15,
+    maxSeconds: 0.35,
+  },
+};
+
+export const PRE_COMMAND_CONFIG = {
+  /** Probabilidade de um intervalo curto aleatório quando fora do cooldown */
+  intervalChance: 0.08,
+  /** Mínimo de comandos puros entre duas intervenções (frases ou intervalos) */
+  minCommandsBetweenInterventions: 5,
+  /** Estimativa média de comandos por minuto com os intervalos reduzidos */
+  estimatedCommandsPerMinute: 24,
 };
 
 export const ENTERTAINMENT_CONFIG = {
-  minCommandsBeforeInsertion: 4,
-  maxCommandsBeforeInsertion: 7,
+  minCommandsBeforeInsertion: 6,
+  maxCommandsBeforeInsertion: 10,
 };
 
 export const DEFAULT_SETTINGS: GameSettings = {
