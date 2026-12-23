@@ -210,14 +210,12 @@ export class RecordingService {
         options.mimeType = mimeType;
       }
 
-      // Mixa áudio do jogo (Web Audio) + microfone ambiente em uma única faixa de áudio
-      const mixedAudioTrack = globalAudioService.attachMicrophoneForRecording(this.mediaStream);
-      const videoTracks = this.mediaStream.getVideoTracks();
-      const audioTracks = mixedAudioTrack
-        ? [mixedAudioTrack]
-        : this.mediaStream.getAudioTracks();
-
-      const streamToRecord = new MediaStream([...videoTracks, ...audioTracks]);
+      // Grava vídeo da câmera + áudio direto do microfone ambiente
+      // (evita duplicação/eco com o som do jogo que já sai pelo alto-falante)
+      const streamToRecord = new MediaStream([
+        ...this.mediaStream.getVideoTracks(),
+        ...this.mediaStream.getAudioTracks(),
+      ]);
       this.streamToRecord = streamToRecord;
       this.mediaRecorder = new MediaRecorder(streamToRecord, options);
       this.recordedChunks = [];

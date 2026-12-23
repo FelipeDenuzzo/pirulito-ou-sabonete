@@ -187,7 +187,7 @@ export const FramingScreen: React.FC<FramingScreenProps> = ({
           <div className="advisory-item">
             <span className="advisory-icon">🎙️</span>
             <p>
-              <strong>Áudio completo no vídeo:</strong> A gravação salva tanto a voz dos comandos do jogo quanto o áudio do ambiente e as risadas do grupo.
+              <strong>Áudio do vídeo:</strong> A gravação usa o microfone do aparelho para captar as risadas do grupo e a voz do jogo pelo alto-falante, sem eco ou duplicação.
             </p>
           </div>
         </div>
