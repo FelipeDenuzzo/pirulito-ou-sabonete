@@ -21,17 +21,20 @@ export const FramingScreen: React.FC<FramingScreenProps> = ({
   const [isRequesting, setIsRequesting] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [hasAudioTrack, setHasAudioTrack] = useState<boolean>(true);
+  const [micErrorReason, setMicErrorReason] = useState<string | null>(null);
 
   const initPreview = async () => {
     setIsRequesting(true);
     setErrorMsg(null);
+    setMicErrorReason(null);
     try {
       if (typeof window !== 'undefined' && !window.isSecureContext) {
         throw new Error('SECURE_CONTEXT_REQUIRED');
       }
 
-      const { hasAudio } = await recordingService.requestPermissions();
+      const { hasAudio, micErrorReason: reason } = await recordingService.requestPermissions();
       setHasAudioTrack(hasAudio);
+      setMicErrorReason(reason ?? null);
 
       const stream = recordingService.getStream();
       setPreviewStream(stream);
@@ -165,9 +168,20 @@ export const FramingScreen: React.FC<FramingScreenProps> = ({
           {!hasAudioTrack && (
             <div className="advisory-item text-warning">
               <span className="advisory-icon">🔇</span>
-              <p>
-                <strong>Microfone indisponível:</strong> O vídeo será gravado sem som.
-              </p>
+              <div>
+                <p>
+                  <strong>Microfone desativado:</strong>{' '}
+                  {micErrorReason || 'O vídeo será gravado apenas com o áudio do jogo.'}
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={initPreview}
+                  style={{ marginTop: '8px', padding: '6px 12px', fontSize: '0.85rem' }}
+                >
+                  🎙️ Tentar Ativar Microfone
+                </button>
+              </div>
             </div>
           )}
           <div className="advisory-item">

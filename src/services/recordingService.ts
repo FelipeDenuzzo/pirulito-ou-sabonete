@@ -86,17 +86,35 @@ export class RecordingService {
     return { mimeType: '', extension: 'mp4' };
   }
 
-  public async requestPermissions(): Promise<{ hasVideo: boolean; hasAudio: boolean }> {
+  public async requestPermissions(): Promise<{
+    hasVideo: boolean;
+    hasAudio: boolean;
+    micErrorReason?: string;
+  }> {
     this.setStatus('requesting_permission');
     this.recordedChunks = [];
 
+    // Limpa eventual stream anterior antes de pedir novamente
+    if (this.mediaStream) {
+      this.mediaStream.getTracks().forEach((t) => {
+        try {
+          t.stop();
+        } catch {
+          // Ignora
+        }
+      });
+      this.mediaStream = null;
+    }
+
+    let lastAudioErr: unknown = null;
+
+    // Tentativa 1: Vídeo + Áudio com filtros de eco/ruído
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: 'user',
           width: { ideal: RECORDING_CONFIG.videoWidth },
           height: { ideal: RECORDING_CONFIG.videoHeight },
-          frameRate: { ideal: RECORDING_CONFIG.frameRate, max: 30 },
         },
         audio: {
           echoCancellation: true,
@@ -110,34 +128,57 @@ export class RecordingService {
       this.setStatus('ready_preview');
       return { hasVideo: true, hasAudio: this.hasAudioTrack };
     } catch (err: unknown) {
-      console.warn('Falha ao obter vídeo e áudio juntos. Tentando apenas vídeo...', err);
+      lastAudioErr = err;
+      console.warn('Tentativa 1 (vídeo + áudio com constraints) falhou. Tentando áudio simples...', err);
+    }
 
-      try {
-        const videoOnlyStream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: 'user',
-            width: { ideal: RECORDING_CONFIG.videoWidth },
-            height: { ideal: RECORDING_CONFIG.videoHeight },
-          },
-          audio: false,
-        });
+    // Tentativa 2: Vídeo + Áudio simples (evita OverconstrainedError no Chrome mobile)
+    try {
+      const simpleStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user' },
+        audio: true,
+      });
 
-        this.mediaStream = videoOnlyStream;
-        this.hasAudioTrack = false;
-        this.setStatus('ready_preview');
-        return { hasVideo: true, hasAudio: false };
-      } catch (videoErr: unknown) {
-        console.warn('Erro ao obter apenas vídeo:', videoErr);
-        const errorObj: RecordingError = {
-          code: 'PERMISSION_DENIED',
-          message: 'Permissão para usar a câmera foi negada ou dispositivo indisponível.',
-          cameraDenied: true,
-          micDenied: true,
-        };
-        this.setStatus('error');
-        this.onError?.(errorObj);
-        throw errorObj;
-      }
+      this.mediaStream = simpleStream;
+      this.hasAudioTrack = simpleStream.getAudioTracks().length > 0;
+      this.setStatus('ready_preview');
+      return { hasVideo: true, hasAudio: this.hasAudioTrack };
+    } catch (err2: unknown) {
+      lastAudioErr = err2;
+      console.warn('Tentativa 2 (vídeo + áudio simples) falhou. Tentando apenas vídeo...', err2);
+    }
+
+    // Tentativa 3: Fallback apenas vídeo (preserva o motivo do erro do microfone)
+    try {
+      const videoOnlyStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user' },
+        audio: false,
+      });
+
+      this.mediaStream = videoOnlyStream;
+      this.hasAudioTrack = false;
+      this.setStatus('ready_preview');
+
+      const errName = lastAudioErr instanceof Error ? lastAudioErr.name : '';
+      const micErrorReason =
+        errName === 'NotAllowedError' || errName === 'PermissionDeniedError'
+          ? 'Permissão de microfone bloqueada no Chrome. Toque no cadeado/ícone ao lado do endereço do site e libere o Microfone.'
+          : errName === 'NotReadableError'
+            ? 'O microfone está em uso por outro aplicativo.'
+            : 'O navegador não liberou o microfone. Verifique as permissões do Chrome para este site.';
+
+      return { hasVideo: true, hasAudio: false, micErrorReason };
+    } catch (videoErr: unknown) {
+      console.warn('Erro ao obter apenas vídeo:', videoErr);
+      const errorObj: RecordingError = {
+        code: 'PERMISSION_DENIED',
+        message: 'Permissão para usar a câmera foi negada ou dispositivo indisponível.',
+        cameraDenied: true,
+        micDenied: true,
+      };
+      this.setStatus('error');
+      this.onError?.(errorObj);
+      throw errorObj;
     }
   }
 
